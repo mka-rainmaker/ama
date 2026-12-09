@@ -11,11 +11,8 @@ export default defineConfig({
     // the tree-sitter grammar WASM. Pin them to V8's baseline compiler so a worker
     // can't balloon to ~2.7GB and OOM the run (ama-xs8/ama-rgx). The flag is only
     // valid on a child process, so force the forks pool: worker_threads rejects it.
+    // Vitest 4 removed `poolOptions`; `execArgv` is now a top-level test option.
     pool: "forks",
-    poolOptions: {
-      forks: {
-        execArgv: ["--liftoff-only"],
-      },
-    },
+    execArgv: ["--liftoff-only"],
   },
 });
